@@ -1,69 +1,68 @@
-import Image from "next/image";
+import { Approach } from "@/components/Approach";
+import { ContactForm } from "@/components/ContactForm";
+import { FAQ } from "@/components/FAQ";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { Quote } from "@/components/Quote";
+import { Services } from "@/components/Services";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Team } from "@/components/Team";
+import { TrustStrip } from "@/components/TrustStrip";
+import { UtilBar } from "@/components/UtilBar";
+import { WhoWeServe } from "@/components/WhoWeServe";
+import { WhySection } from "@/components/WhySection";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <UtilBar />
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <TrustStrip />
+        <WhySection />
+        <WhoWeServe />
+        <Approach />
+        <Services />
+        <Quote />
+        <Team />
+        <FAQ />
+        <section
+          id="contact"
+          className="border-t border-rule bg-white py-[70px] min-[961px]:py-[110px]"
+        >
+          <div className="wrap grid grid-cols-1 gap-10 min-[961px]:grid-cols-[1fr_1.4fr] min-[961px]:gap-20">
+            <div>
+              <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brass">
+                Begin the conversation
+              </span>
+              <h2 className="mt-3.5 text-[clamp(36px,3.6vw,50px)]">
+                A confidential, no-obligation first meeting.
+              </h2>
+              <p className="mt-[18px] text-ink-2">
+                Tell us a little about your situation. A partner — not a
+                salesperson — will reach out within one business day.
+              </p>
+              <div className="mt-[34px] text-[15.5px] text-ink-2">
+                <b className="block font-serif text-[22px] text-ink">
+                  Back Bay Office
+                </b>
+                222 Berkeley Street, 14th Floor
+                <br />
+                Boston, MA 02116
+                <br />
+                <a href="tel:+16173942710" className="underline">
+                  (617) 394-2710
+                </a>
+                <br />
+                Monday–Friday, 8:30 a.m. – 5:30 p.m. ET
+              </div>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
